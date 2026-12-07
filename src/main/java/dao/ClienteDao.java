@@ -43,7 +43,7 @@ public class ClienteDao implements repository.ClienteRepository {
         try {
 
             return em.createQuery(
-                    "FROM ClientePfModel",
+                    "SELECT c FROM ClientePfModel c LEFT JOIN FETCH c.usuarioCadastro",
                     ClientePfModel.class
             ).getResultList();
 
@@ -62,7 +62,7 @@ public class ClienteDao implements repository.ClienteRepository {
         try {
 
             return em.createQuery(
-                    "FROM ClientePjModel",
+                    "SELECT c FROM ClientePjModel c LEFT JOIN FETCH c.usuarioCadastro",
                     ClientePjModel.class
             ).getResultList();
 
@@ -138,7 +138,11 @@ public class ClienteDao implements repository.ClienteRepository {
 
         try {
 
-            return em.find(ClienteModel.class, id);
+            return em.createQuery("SELECT c FROM ClienteModel c LEFT JOIN FETCH c.usuarioCadastro WHERE c.id = :id", ClienteModel.class)
+                    .setParameter("id", id)
+                    .getResultStream()
+                    .findFirst()
+                    .orElse(null);
 
         } finally {
 

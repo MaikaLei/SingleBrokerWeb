@@ -2,6 +2,8 @@ package model;
 
 import jakarta.persistence.*;
 import java.io.Serializable;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
@@ -15,6 +17,10 @@ public class ClienteModel implements Serializable {
     @Convert(converter = util.ConversorDadoPessoal.class)
     @Column(length = 512)
     private String telefone;
+
+    @Convert(converter = util.ConversorDadoPessoal.class)
+    @Column(length = 512)
+    private String celular;
 
     @Convert(converter = util.ConversorDadoPessoal.class)
     @Column(length = 512)
@@ -50,6 +56,15 @@ public class ClienteModel implements Serializable {
 
     private Boolean ativo = true;
 
+    @Convert(converter = util.ConversorDadoPessoal.class)
+    @Column(length = 4096)
+    private String observacoes;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "cliente_papel", joinColumns = @JoinColumn(name = "cliente_id"))
+    @Column(name = "papel", nullable = false, length = 60)
+    private Set<String> papeis = new LinkedHashSet<>();
+
     public ClienteModel() {
     }
 
@@ -78,6 +93,13 @@ public class ClienteModel implements Serializable {
     public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
+
+    public String getCelular() { return celular; }
+    public void setCelular(String celular) { this.celular = celular; }
+    public String getObservacoes() { return observacoes; }
+    public void setObservacoes(String observacoes) { this.observacoes = observacoes; }
+    public Set<String> getPapeis() { return papeis; }
+    public void setPapeis(Set<String> papeis) { this.papeis = papeis == null ? new LinkedHashSet<>() : new LinkedHashSet<>(papeis); }
 
     public String getEmail() {
         return email;

@@ -36,9 +36,9 @@ public class ImovelService {
         if (proprietarioPersistido == null) throw new IllegalArgumentException("O proprietário selecionado não existe.");
         imovel.setProprietario(proprietarioPersistido);
         imovel.setEndereco(Validador.obrigatorio(imovel.getEndereco(), "o endereço"));
-        imovel.setTipoImovel(opcaoObrigatoria(imovel.getTipoImovel(), "o tipo do imóvel", List.of("Apartamento", "Casa", "Terreno", "Sala Comercial", "Loja")));
-        imovel.setTransacao(opcaoObrigatoria(imovel.getTransacao(), "a transação", List.of("Venda", "Locação", "Venda e Locação")));
-        imovel.setStatusImovel(opcaoObrigatoria(imovel.getStatusImovel(), "o status", List.of("Ativo", "Inativo", "Vendido", "Alugado")));
+        imovel.setTipoImovel(opcaoObrigatoria(imovel.getTipoImovel(), "o tipo do imóvel", List.of("Apartamento", "Casa", "Terreno", "Sala Comercial", "Loja", "Comercial", "Rural", "Outro")));
+        imovel.setTransacao(opcaoObrigatoria(imovel.getTransacao(), "a transação", List.of("Venda", "Locação", "Aluguel", "Venda e Locação", "Venda e Aluguel")));
+        imovel.setStatusImovel(opcaoObrigatoria(imovel.getStatusImovel(), "o status", List.of("Ativo", "Em negociação", "Inativo", "Vendido", "Alugado")));
         imovel.setCidade(Validador.obrigatorio(imovel.getCidade(), "a cidade"));
         imovel.setEstado(Validador.obrigatorio(imovel.getEstado(), "o estado").toUpperCase());
         Validador.decimal(Validador.obrigatorio(imovel.getValor(), "o valor do imóvel"), "valor do imóvel");

@@ -14,8 +14,10 @@ public class MinhaPaginaService {
 
     public void salvar(MinhaPaginaModel pagina) {
         pagina.setEmail(Validador.email(pagina.getEmail(), false));
-        if (pagina.getTitulo().length() > 500 || pagina.getDescricao().length() > 2000 || pagina.getBibliografia().length() > 5000)
+        if (length(pagina.getTitulo()) > 500 || length(pagina.getDescricao()) > 2000 || length(pagina.getBibliografia()) > 5000)
             throw new IllegalArgumentException("Limites: título 500, descrição 2000 e bibliografia 5000 caracteres.");
         paginas.salvar(pagina);
     }
+
+    private static int length(String value) { return value == null ? 0 : value.length(); }
 }

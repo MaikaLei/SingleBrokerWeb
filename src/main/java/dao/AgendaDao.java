@@ -26,6 +26,10 @@ public class AgendaDao implements repository.AgendaRepository {
                     if (atual == null || !atual.getUsuario().getId().equals(usuario)) throw new SecurityException("Tarefa não encontrada na sua agenda.");
                 }
                 tarefa.setUsuario(em.getReference(model.UsuarioModel.class, usuario));
+                if (tarefa.getCliente() != null && tarefa.getCliente().getId() != null)
+                    tarefa.setCliente(em.getReference(model.ClienteModel.class, tarefa.getCliente().getId()));
+                if (tarefa.getImovel() != null && tarefa.getImovel().getId() != null)
+                    tarefa.setImovel(em.getReference(model.ImovelModel.class, tarefa.getImovel().getId()));
                 if (tarefa.getId() == null) em.persist(tarefa); else em.merge(tarefa);
                 em.getTransaction().commit();
             } catch (RuntimeException e) {

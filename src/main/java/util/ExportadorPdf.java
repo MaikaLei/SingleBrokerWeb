@@ -55,15 +55,4 @@ public final class ExportadorPdf {
         }
         return resultado.toString();
     }
-    public static void escolherESalvar(java.awt.Component pai,String titulo,String texto) {
-        javax.swing.JFileChooser seletor=new javax.swing.JFileChooser();
-        seletor.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("PDF","pdf"));
-        seletor.setSelectedFile(new java.io.File("singlebroker.pdf"));
-        if(seletor.showSaveDialog(pai)!=javax.swing.JFileChooser.APPROVE_OPTION) return;
-        Path destino=seletor.getSelectedFile().toPath();
-        if(!destino.toString().toLowerCase().endsWith(".pdf")) destino=Path.of(destino+".pdf");
-        if(Files.exists(destino)&&javax.swing.JOptionPane.showConfirmDialog(pai,"Substituir o arquivo existente?","Confirmar",javax.swing.JOptionPane.YES_NO_OPTION)!=javax.swing.JOptionPane.YES_OPTION) return;
-        try { salvar(destino,titulo,texto); javax.swing.JOptionPane.showMessageDialog(pai,"PDF salvo com sucesso."); }
-        catch(IOException e) { javax.swing.JOptionPane.showMessageDialog(pai,"Não foi possível salvar o PDF."); }
-    }
 }

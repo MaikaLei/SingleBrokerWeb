@@ -1,4 +1,5 @@
 /target/
+/*.jar
 /.work/
 /singlebroker.local.properties
 /.singlebroker-data.key

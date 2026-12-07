@@ -44,7 +44,7 @@ public class ImovelDao implements repository.ImovelRepository {
         try {
 
             TypedQuery<ImovelModel> query = em.createQuery(
-                    "FROM ImovelModel ORDER BY id DESC",
+                    "SELECT p FROM ImovelModel p LEFT JOIN FETCH p.proprietario LEFT JOIN FETCH p.usuarioCadastro ORDER BY p.id DESC",
                     ImovelModel.class);
 
             return query.getResultList();
@@ -64,6 +64,7 @@ public class ImovelDao implements repository.ImovelRepository {
             return em.createQuery(
                     "SELECT i FROM ImovelModel i "
                     + "LEFT JOIN FETCH i.proprietario "
+                    + "LEFT JOIN FETCH i.usuarioCadastro "
                     + "WHERE i.id = :id",
                     ImovelModel.class
             )

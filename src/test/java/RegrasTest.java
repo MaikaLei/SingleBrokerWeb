@@ -38,10 +38,17 @@ class RegrasTest {
     }
     @Test void anexoInvalidoNaoEhAceitoComoFoto() throws Exception {
         Path arquivo=pasta.resolve("imagem.png"); Files.writeString(arquivo,"não é uma imagem");
-        assertThrows(IllegalArgumentException.class,()->new controller.AnexoController().ler(arquivo,true));
-        assertArrayEquals(Files.readAllBytes(arquivo),new controller.AnexoController().ler(arquivo,false).getConteudo());
+        service.AnexoService anexos=new service.AnexoService(new repository.FotoRepository() {
+            public java.util.List<model.FotoModel> listar(Long id) { return java.util.List.of(); }
+            public void salvar(Long id, java.util.List<model.FotoModel> novos, java.util.List<Long> removidos) { }
+        }, new repository.DocumentoRepository() {
+            public java.util.List<model.DocumentoModel> listar(Long id) { return java.util.List.of(); }
+            public void salvar(Long id, java.util.List<model.DocumentoModel> novos, java.util.List<Long> removidos) { }
+        });
+        assertThrows(IllegalArgumentException.class,()->anexos.ler(arquivo,true));
+        assertArrayEquals(Files.readAllBytes(arquivo),anexos.ler(arquivo,false).getConteudo());
         Files.write(arquivo,new byte[0]);
-        assertThrows(IllegalArgumentException.class,()->new controller.AnexoController().ler(arquivo,false));
+        assertThrows(IllegalArgumentException.class,()->anexos.ler(arquivo,false));
     }
     @Test void pdfTemAcentosPaginacaoEConteudoCompleto() throws Exception {
         Path arquivo=pasta.resolve("relatorio.pdf");
@@ -58,7 +65,7 @@ class RegrasTest {
     }
     @Test void criativosUsamDadosReaisESaoDiferentesPorTipo() {
         model.ImovelModel i=new model.ImovelModel(); i.setId(15L); i.setTipoImovel("Casa"); i.setTransacao("Venda"); i.setCidade("Campo Bom"); i.setValor("500.000,00");
-        controller.CriativoController c=new controller.CriativoController();
+        service.CriativoService c=new service.CriativoService();
         String ficha=c.gerar(i,"Ficha resumida do imóvel");
         assertTrue(ficha.contains("Código: 15")); assertTrue(ficha.contains("Campo Bom"));
         assertNotEquals(ficha,c.gerar(i,"Texto para mensagem"));
